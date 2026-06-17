@@ -38,7 +38,45 @@ def health_check():
     }
 
 
-@app.post("/api/agent/metrics")
+@app.post("/agent/metrics")
+def agent_metrics(data: dict):
+    ip = data["ip"]
+
+    device = get_or_create_device(
+        ip_address=ip,
+        device_name=f"AUTO-{ip}",
+        device_type="Server",
+    )
+
+    device_id = device[0]
+    ip_address_value = device[1]
+    device_name_value = device[2]
+
+    metrics = {
+        "cpu": {"value": data["cpu"], "unit": "%"},
+        "ram": {"value": data["ram"], "unit": "%"},
+        "response_time": {"value": data.get("response_time", 0), "unit": "ms"}
+    }
+
+    result = process_device_metrics(
+        device_id=device_id,
+        ip_address=ip_address_value,
+        device_name=device_name_value,
+        metrics=metrics,
+        collected_at=get_current_time(),
+    )
+
+    log_event(
+        event_type="Агент",
+        message=f"Агент {device_name_value} ({ip_address_value}) отправил метрики",
+        level="info",
+    )
+
+    return {
+        "status": "accepted",
+        "result": result,
+    }
+
 def receive_agent_metrics(payload: AgentMetricsPayload):
     try:
         ipaddress.ip_address(payload.ip_address)

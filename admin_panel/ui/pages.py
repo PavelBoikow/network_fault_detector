@@ -370,35 +370,19 @@ def show_export_tab(devices):
     with col1:
         st.markdown("### Устройства")
         st.write(f"Записей: {len(df_devices)}")
+        st.button("Скачать устройства CSV")
 
-        st.download_button(
-            label="Скачать устройства CSV",
-            data=dataframe_to_csv(df_devices),
-            file_name="devices.csv",
-            mime="text/csv",
-        )
 
     with col2:
         st.markdown("### Метрики")
         st.write(f"Записей: {len(df_metrics)}")
-
-        st.download_button(
-            label="Скачать метрики CSV",
-            data=dataframe_to_csv(df_metrics),
-            file_name="metrics.csv",
-            mime="text/csv",
-        )
+        st.button("Скачать метрики CSV")
 
     with col3:
         st.markdown("### Инциденты")
         st.write(f"Записей: {len(df_incidents)}")
-
-        st.download_button(
-            label="Скачать инциденты CSV",
-            data=dataframe_to_csv(df_incidents),
-            file_name="incidents.csv",
-            mime="text/csv",
-        )
+        st.button("Скачать инциденты CSV")
+        
 
 def show_settings_tab():
     st.subheader("Настройки системы")

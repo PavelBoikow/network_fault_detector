@@ -62,7 +62,7 @@ def process_device_metrics(
 
     thresholds = get_thresholds_dict()
 
-    is_available = metrics.get("availability", {}).get("value") == 1
+    is_available = metrics.get("availability", 1) == 1
     status = "Доступно" if is_available else "Недоступно"
 
     metric_history = build_metric_history(
